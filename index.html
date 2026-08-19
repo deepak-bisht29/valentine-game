@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Someone Special ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Main Application -->
+    <main class="app">
+
+        <!-- Progress -->
+        <div class="progress-container">
+
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+
+            <span id="stepText">1 of 3</span>
+
+        </div>
+
+
+        <!-- =====================================
+             SCREEN 1
+        ====================================== -->
+
+        <section class="screen active" id="screen1">
+
+            <div class="heart-icon">
+                <span>♥</span>
+            </div>
+
+            <p class="eyebrow">
+                A LITTLE QUESTION
+            </p>
+
+            <h1>
+                Would you like to
+                <span>go on a date</span>
+                with me?
+            </h1>
+
+            <p class="description">
+                Just you, me, and a little bit of magic.
+                I promise to make it a day worth remembering. ✨
+            </p>
+
+            <div class="button-container">
+
+                <button
+                    class="btn btn-yes"
+                    onclick="goToScreen(2)"
+                >
+                    <span>Yes, absolutely!</span>
+                    <span class="btn-heart">♥</span>
+                </button>
+
+                <button
+                    class="btn btn-no"
+                    disabled
+                >
+                    No
+                </button>
+
+            </div>
+
+            <p class="tiny-text">
+                Psst... I think you already know the right answer 😉
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SCREEN 2
+        ====================================== -->
+
+        <section class="screen" id="screen2">
+
+            <div class="top-emoji">
+                🌹
+            </div>
+
+            <p class="eyebrow">
+                I'M SO GLAD YOU SAID YES
+            </p>
+
+            <h2>
+                Let's plan our
+                <span>perfect date</span>
+            </h2>
+
+            <p class="description">
+                Pick a date and time that works for you.
+                I'll take care of the rest. ❤️
+            </p>
+
+
+            <div class="form">
+
+                <div class="input-wrapper">
+
+                    <label for="dateInput">
+                        <span>📅</span>
+                        DATE
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateInput"
+                    >
+
+                </div>
+
+
+                <div class="input-wrapper">
+
+                    <label for="timeInput">
+                        <span>🕐</span>
+                        TIME
+                    </label>
+
+                    <input
+                        type="time"
+                        id="timeInput"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <p
+                class="error-message"
+                id="dateError"
+            ></p>
+
+
+            <button
+                class="btn btn-yes full-width"
+                onclick="saveDate()"
+            >
+                Continue
+                <span>→</span>
+            </button>
+
+
+            <button
+                class="back-button"
+                onclick="goToScreen(1)"
+            >
+                ← Go back
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             SCREEN 3
+        ====================================== -->
+
+        <section class="screen" id="screen3">
+
+            <div class="top-emoji">
+                🎁
+            </div>
+
+            <p class="eyebrow">
+                ONE LAST THING
+            </p>
+
+            <h2>
+                How can I
+                <span>surprise you?</span>
+            </h2>
+
+            <p class="description">
+                Flowers? Your favourite food?
+                A sunset? Tell me what would make
+                you smile. 🥰
+            </p>
+
+
+            <div class="textarea-wrapper">
+
+                <textarea
+                    id="surpriseInput"
+                    maxlength="300"
+                    placeholder="Tell me your perfect surprise..."
+                ></textarea>
+
+                <span id="characterCount">
+                    0 / 300
+                </span>
+
+            </div>
+
+
+            <p
+                class="error-message"
+                id="surpriseError"
+            ></p>
+
+
+            <button
+                class="btn btn-yes full-width"
+                id="sendButton"
+                onclick="finishDate()"
+            >
+                Send My Answer
+                <span>💌</span>
+            </button>
+
+
+            <button
+                class="back-button"
+                onclick="goToScreen(2)"
+            >
+                ← Go back
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             SCREEN 4
+        ====================================== -->
+
+        <section class="screen final-screen" id="screen4">
+
+            <div class="celebration">
+                🎉
+            </div>
+
+            <div class="big-heart">
+                ❤️
+            </div>
+
+            <p class="eyebrow">
+                IT'S A DATE!
+            </p>
+
+            <h2>
+                I can't wait
+                <span>to see you.</span>
+            </h2>
+
+            <p class="description">
+                You've officially made my day.
+                Now let's make our date unforgettable. 💕
+            </p>
+
+
+            <div class="date-summary">
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        📅
+                    </span>
+
+                    <div>
+
+                        <small>
+                            OUR DATE
+                        </small>
+
+                        <strong id="finalDate">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span class="summary-icon">
+                        🕐
+                    </span>
+
+                    <div>
+
+                        <small>
+                            OUR TIME
+                        </small>
+
+                        <strong id="finalTime">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="final-message">
+                Until then... keep that beautiful smile. ❤️
+            </p>
+
+
+            <button
+                class="btn btn-yes full-width"
+                onclick="restart()"
+            >
+                Start Over ↻
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Made with <span>♥</span> for someone special
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
